@@ -546,7 +546,17 @@ body.cmtw .logo,body.cmtw header.nav .pill,body.cmtw header.nav .menu a{color:va
 #gain .band .it .bx{border-color:rgba(21,32,124,.7);background:rgba(21,32,124,var(--c))}
 #gain .band .it .bx svg{stroke:#fff}
 body.bandR header.nav .pill{color:var(--ink)!important}
-</style><style>@media(min-width:860px){#gain .cols{transform:translateX(-5vw)}}</style><style>#gain .band .ttl .mn{-webkit-text-fill-color:#15207C!important;color:#15207C!important}#gain .band .ttl small{-webkit-text-fill-color:#8E949D!important;color:#8E949D!important}#gain .band .it p{color:#8E949D!important}#gain .band .it p strong{color:#15207C!important}#gain .band .it i{color:#8E949D!important}body.bandL header.nav .logo{color:var(--ink)!important}#gain .band .it .w.pt{color:#8E949D!important}</style></head>
+</style><style>@media(min-width:860px){#gain .cols{transform:translateX(-5vw)}}</style><style>#gain .band .ttl .mn{-webkit-text-fill-color:#15207C!important;color:#15207C!important}#gain .band .ttl small{-webkit-text-fill-color:#8E949D!important;color:#8E949D!important}#gain .band .it p{color:#8E949D!important}#gain .band .it p strong{color:#15207C!important}#gain .band .it i{color:#8E949D!important}body.bandL header.nav .logo{color:var(--ink)!important}#gain .band .it .w.pt{color:#8E949D!important}</style><style id="scrl-css">
+.scrl{position:absolute;left:50%;bottom:clamp(12px,2.2vh,26px);transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;opacity:0;transition:opacity .5s}
+.go .scrl{opacity:1;transition-delay:2.2s}
+.scrl.off,.go .scrl.off{opacity:0;transition-delay:0s}
+.scrl i{display:block;width:20px;height:32px;border:1.5px solid rgba(245,246,248,.7);border-radius:12px;position:relative}
+.scrl i:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#F5F6F8;animation:scrl 1.7s cubic-bezier(.6,0,.3,1) infinite}
+.scrl span{font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(245,246,248,.7);padding-left:.22em}
+@keyframes scrl{0%{opacity:0;transform:translateY(0)}25%{opacity:1}75%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(12px)}}
+@media (max-height:640px){.scrl i{width:18px;height:28px}.scrl{gap:5px}}
+@media (prefers-reduced-motion:reduce){.scrl i:after{animation:none;opacity:1;top:10px}}
+</style></head>
 <body class="lock">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="343 426 286 174"><path d="M 566.089844 563.054688 C 565.285156 563.054688 564.613281 563.726562 564.613281 564.53125 L 564.613281 567.890625 C 564.613281 576.691406 557.496094 583.808594 548.695312 583.808594 L 517.128906 583.808594 C 508.328125 583.808594 501.207031 576.691406 501.207031 567.890625 L 501.207031 503.816406 L 474.679688 523.089844 L 474.679688 578.300781 C 474.679688 587.101562 467.558594 594.222656 458.757812 594.222656 C 457.953125 594.222656 457.28125 594.890625 457.28125 595.699219 C 457.28125 596.503906 457.953125 597.175781 458.757812 597.175781 L 547.753906 597.175781 C 559.105469 597.175781 568.308594 587.972656 568.308594 576.625 L 568.308594 564.464844 C 568.308594 563.257812 567.167969 562.855469 566.160156 562.988281 Z M 566.089844 563.054688 "></path><path d="M 512.558594 475.46875 C 507.859375 478.359375 501.8125 475 501.8125 469.492188 L 501.8125 450.953125 C 501.8125 440.207031 510.476562 431.542969 521.222656 431.542969 C 522.097656 431.542969 522.5 430.671875 522.367188 429.929688 C 522.367188 429.328125 521.828125 428.789062 521.222656 428.789062 L 454.257812 428.789062 C 453.65625 428.789062 453.117188 429.328125 453.117188 429.929688 C 453.117188 430.738281 453.855469 431.140625 454.59375 431.074219 C 465.339844 431.074219 474.007812 439.738281 474.007812 450.484375 L 474.007812 485.746094 C 474.007812 499.3125 467.222656 511.941406 455.871094 519.398438 C 400.863281 555.667969 345.382812 540.488281 345.382812 540.488281 C 434.980469 574.40625 497.378906 493 537.007812 470.367188 C 574.421875 448.9375 626.609375 461.296875 626.609375 461.296875 C 600.144531 449.476562 561.390625 445.179688 512.492188 475.539062 Z M 512.558594 475.46875 "></path></symbol></svg>
 
@@ -563,6 +573,7 @@ body.bandR header.nav .pill{color:var(--ink)!important}
 
 <section class="hero" id="top">
   <div class="hero-main"><p class="hero-ln">박병곤 회계사의 법인 컨설팅 스터디 1기</p><h1 class="lms a-ph" aria-label="첫 법인 컨설팅, 열 번째처럼."><span class="lm"><span><span class="c" style="animation-delay:0.15s">첫</span><span class="c" style="animation-delay:0.17s"> </span><span class="c" style="animation-delay:0.18s">법</span><span class="c" style="animation-delay:0.20s">인</span><span class="c" style="animation-delay:0.22s"> </span><span class="c" style="animation-delay:0.23s">컨</span><span class="c" style="animation-delay:0.26s">설</span><span class="c" style="animation-delay:0.28s">팅</span><span class="c" style="animation-delay:0.29s">,</span></span></span><span class="wire" aria-hidden="true"><i class="ln"></i><i class="fl"></i><i class="hd"></i></span><span class="lm"><span><span class="c" style="animation-delay:1.05s">열</span><span class="c" style="animation-delay:1.07s"> </span><span class="c" style="animation-delay:1.09s">번</span><span class="c" style="animation-delay:1.11s">째</span><span class="c" style="animation-delay:1.13s">처</span><span class="c" style="animation-delay:1.15s">럼</span><span class="c" style="animation-delay:1.17s">.</span></span></span></h1></div>
+<div class="scrl" id="scrl" aria-hidden="true"><i></i><span>SCROLL</span></div>
 </section>
 
 <div class="bridge" aria-hidden="true"></div>
@@ -1201,5 +1212,5 @@ addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk
   io.observe(document.querySelector('.ldg'));
 })();
 </script>
-</body>
+<script>(function(){var e=document.getElementById('scrl');if(!e)return;function f(){e.classList.toggle('off',(window.pageYOffset||document.documentElement.scrollTop)>24)}addEventListener('scroll',f,{passive:true});f()})();</script></body>
 </html>
