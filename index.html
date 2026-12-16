@@ -851,7 +851,7 @@ var CONFIG={WHEN:'매주 월요일 14:00-16:00 · 4WEEK',START:'12/28 또는 1/4
     if(_adj[key]!==undefined)return _adj[key];
     var mn=o.t.querySelector('.mn'),pp=it.querySelector('p'),fs=parseFloat(getComputedStyle(mn).fontSize),pf=parseFloat(getComputedStyle(pp).fontSize),lh=parseFloat(getComputedStyle(pp).lineHeight)||pf*1.38;
     var mnTop=H*.5-o.t.offsetHeight/2+mn.offsetTop,capTop=mnTop+fs*0.14;
-    var pTop=H*.5+pp.offsetTop+(lh-pf)/2+pf*0.03;
+    var pTop=H*.5+pp.offsetTop+(lh-pf)/2+pf*0.104;
     return _adj[key]=capTop-pTop;
   }
   function gainText(o,p,gf){
