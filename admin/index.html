@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>법인 컨설팅 스터디 1기 신청현황</title>
@@ -338,10 +338,11 @@ async function load(manual){
  try{var m=location.hash.match(/k=([^&]+)/);if(m){key=decodeURIComponent(m[1]);try{localStorage.setItem('stdKey',key)}catch(e){}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
  if(!key){try{key=localStorage.getItem('stdKey')||''}catch(e){}}
  if(!key){showMsg('관리자 링크로 열어 주세요.',false);return}
+ if(!rows.length){var cv=null;try{cv=JSON.parse(localStorage.getItem('stdCache')||'null')}catch(e){}if(cv&&cv.length){setRows(cv,false)}else{var bx=$('list');bx.textContent='';var nn=el('div','none');nn.appendChild(document.createTextNode('신청 현황을 불러오는 중…'));bx.appendChild(nn)}}
  try{
   var r=await fetch(ENDPOINT+'?action=list&key='+encodeURIComponent(key),{cache:'no-store'});
   var j=await r.json();
-  if(j&&j.ok&&j.values){setRows(j.values,false)}
+  if(j&&j.ok&&j.values){setRows(j.values,false);try{localStorage.setItem('stdCache',JSON.stringify(j.values))}catch(e){}}
   else{showMsg('권한이 없습니다. 관리자 링크로 다시 열어 주세요.',false);try{localStorage.removeItem('stdKey')}catch(e){}}
  }catch(e){if(!rows.length)showMsg('시트를 읽지 못했습니다. 잠시 후 다시 시도해 주세요.',true)}
  if(!unwatch)unwatch=setInterval(function(){load(false)},30000);
